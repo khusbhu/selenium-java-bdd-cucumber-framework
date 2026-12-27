@@ -1,5 +1,7 @@
 # Selenium Java BDD Cucumber Automation Framework
 
+[![Selenium CI](https://github.com/khusbhu/selenium-java-bdd-cucumber-framework/actions/workflows/selenium-ci.yml/badge.svg)](https://github.com/khusbhu/selenium-java-bdd-cucumber-framework/actions/workflows/selenium-ci.yml)
+
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Selenium](https://img.shields.io/badge/Selenium-WebDriver-green)
 ![Cucumber](https://img.shields.io/badge/BDD-Cucumber-brightgreen)
@@ -26,6 +28,7 @@ A personal learning and portfolio project demonstrating a reusable Selenium WebD
 | Apache POI | Excel test data |
 | Apache Commons CSV | CSV test data |
 | Git and GitHub | Version control and portfolio hosting |
+| GitHub Actions | CI/CD and automated test execution |
 | IntelliJ IDEA | Development environment |
 
 ## Applications Under Test
@@ -49,6 +52,8 @@ Only public demonstration applications and synthetic test data are used in this 
 - Explicit waits and reusable Selenium utilities.
 - Failure screenshots, execution logs and HTML reports.
 - Utility and configuration unit tests.
+- GitHub Actions smoke, scheduled regression and cross-browser workflows.
+- Automated report artifact collection.
 
 ## Framework Architecture
 
@@ -76,6 +81,11 @@ flowchart TD
 
 ```text
 selenium-java-bdd-cucumber-framework/
+├── .github/
+│   └── workflows/
+│       ├── selenium-ci.yml
+│       ├── scheduled-regression.yml
+│       └── cross-browser.yml
 ├── src/
 │   ├── main/java/com/automation/
 │   │   ├── factory/          # Browser lifecycle management
@@ -142,14 +152,12 @@ Selenium Manager can resolve compatible browser drivers when supported by the en
 
 ## Getting Started
 
-After the repository has been published, clone it using its actual GitHub HTTPS URL:
+Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/selenium-java-bdd-cucumber-framework.git
+git clone https://github.com/khusbhu/selenium-java-bdd-cucumber-framework.git
 cd selenium-java-bdd-cucumber-framework
 ```
-
-Replace `YOUR_USERNAME` with the repository owner's GitHub username.
 
 Open `pom.xml` as a Maven project in IntelliJ, select JDK 21 and reload Maven dependencies.
 
@@ -291,15 +299,53 @@ These are public SauceDemo demonstration credentials, not private account creden
 
 Cucumber hooks initialize browser sessions, capture failure evidence and perform browser cleanup. Generated reports are not committed to Git. Maven `clean` removes previous build output.
 
-## CI/CD Roadmap
+## CI/CD Integration
 
-| Integration | Status |
+GitHub Actions workflows are configured for automated smoke testing, scheduled regression and cross-browser execution.
+
+[View GitHub Actions workflow runs](https://github.com/khusbhu/selenium-java-bdd-cucumber-framework/actions)
+
+| Workflow | Trigger | Test suite | Threads per job |
+|---|---|---|---|
+| `selenium-ci.yml` | Push to main, pull request targeting main, manual | Unit tests and Chrome smoke | 2 for smoke |
+| `scheduled-regression.yml` | Daily at 6 AM IST, manual | Chrome regression | 3 |
+| `cross-browser.yml` | Manual | Chrome, Firefox and Edge smoke | 2 |
+
+### Pipeline Execution
+
+```mermaid
+flowchart TD
+    A[Workflow trigger] --> B[Ubuntu runner]
+    B --> C[Checkout repository]
+    C --> D[Setup Java 21 and Maven cache]
+    D --> E[Execute selected Maven test suite]
+    E --> F[Upload reports and logs]
+```
+
+- Headless browser execution on GitHub-hosted Ubuntu runners.
+- Maven dependency caching and configurable parallel execution.
+- Independent browser matrix jobs with fail-fast disabled.
+- Daily regression schedule: `30 0 * * *` (00:30 UTC / 06:00 IST); actual start times may vary.
+- Artifact upload attempted even when tests fail.
+- Report retention configured for 14 days.
+
+### Manual Execution
+
+Open the repository's Actions tab, select the desired workflow, click **Run workflow**, select `main` and confirm. Inspect job logs and download artifacts from the workflow run summary.
+
+### Workflow Artifacts
+
+| Workflow | Artifact name |
 |---|---|
-| GitHub Actions smoke workflow | Planned |
-| Scheduled regression | Planned |
-| Cross-browser matrix workflow | Planned |
-| Jenkins declarative pipeline | Planned |
-| Automated report artifacts | Planned |
+| Smoke | `smoke-test-reports` |
+| Regression | `regression-test-reports` |
+| Cross-browser | `smoke-reports-chrome`, `smoke-reports-firefox`, `smoke-reports-edge` |
+
+Artifacts contain generated Cucumber and Extent reports, Surefire results, logs and failure screenshots when available. Refer to the live workflow runs for actual execution status.
+
+### Jenkins Integration
+
+Planned: declarative pipeline, parameterized execution and report publishing.
 
 ## Security and Maintenance
 
