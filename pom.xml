@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.automation</groupId>
+    <artifactId>selenium-java-bdd-cucumber-framework</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <!-- Project Properties -->
+
+    <properties>
+
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Dependency Versions -->
+
+        <selenium.version>4.29.0</selenium.version>
+        <cucumber.version>7.20.1</cucumber.version>
+        <testng.version>7.11.0</testng.version>
+        <log4j.version>2.25.3</log4j.version>
+        <extent.adapter.version>1.14.0</extent.adapter.version>
+        <jackson.version>2.18.3</jackson.version>
+        <poi.version>5.4.1</poi.version>
+        <commons.csv.version>1.14.1</commons.csv.version>
+
+        <!-- Plugin Versions -->
+
+        <compiler.plugin.version>3.13.0</compiler.plugin.version>
+        <surefire.plugin.version>3.5.2</surefire.plugin.version>
+
+        <!-- Default Execution Configuration -->
+
+        <env>qa</env>
+        <browser>chrome</browser>
+        <headless>false</headless>
+        <thread.count>3</thread.count>
+
+        <cucumber.filter.tags>not @Experimental</cucumber.filter.tags>
+
+    </properties>
+
+    <!-- Project Dependencies -->
+
+    <dependencies>
+
+        <!-- Selenium WebDriver -->
+
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+        </dependency>
+
+        <!-- Cucumber Java -->
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Cucumber TestNG -->
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- TestNG -->
+
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- PicoContainer Dependency Injection -->
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Log4j2 API -->
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+        <!-- Log4j2 Core -->
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+        <!-- Extent Reports Cucumber Adapter -->
+
+        <dependency>
+            <groupId>tech.grasshopper</groupId>
+            <artifactId>extentreports-cucumber7-adapter</artifactId>
+            <version>${extent.adapter.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Jackson JSON Data Management -->
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+
+        <!-- Apache POI Excel Data Management -->
+
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>${poi.version}</version>
+        </dependency>
+
+        <!-- Apache Commons CSV Data Management -->
+
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-csv</artifactId>
+            <version>${commons.csv.version}</version>
+        </dependency>
+
+    </dependencies>
+
+    <!-- Build Configuration -->
+
+    <build>
+
+        <plugins>
+
+            <!-- Maven Compiler Plugin -->
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${compiler.plugin.version}</version>
+
+                <configuration>
+                    <release>${maven.compiler.release}</release>
+                </configuration>
+
+            </plugin>
+
+            <!-- Maven Surefire Plugin -->
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.plugin.version}</version>
+
+                <configuration>
+
+                    <!-- TestNG Parallel Execution -->
+
+                    <properties>
+
+                        <property>
+                            <name>dataproviderthreadcount</name>
+                            <value>${thread.count}</value>
+                        </property>
+
+                    </properties>
+
+                    <!-- Pass Maven Properties to Java -->
+
+                    <systemPropertyVariables>
+
+                        <env>${env}</env>
+
+                        <browser>${browser}</browser>
+
+                        <headless>${headless}</headless>
+
+                        <thread.count>${thread.count}</thread.count>
+
+                        <cucumber.filter.tags>${cucumber.filter.tags}</cucumber.filter.tags>
+
+                    </systemPropertyVariables>
+
+                </configuration>
+
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+    <!-- Maven Execution Profiles -->
+
+    <profiles>
+
+        <!-- ============================ -->
+        <!-- Environment Profiles         -->
+        <!-- ============================ -->
+
+        <profile>
+            <id>qa</id>
+
+            <properties>
+                <env>qa</env>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>uat</id>
+
+            <properties>
+                <env>uat</env>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>staging</id>
+
+            <properties>
+                <env>staging</env>
+            </properties>
+        </profile>
+
+        <!-- ============================ -->
+        <!-- Browser Profiles             -->
+        <!-- ============================ -->
+
+        <profile>
+            <id>chrome</id>
+
+            <properties>
+                <browser>chrome</browser>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>firefox</id>
+
+            <properties>
+                <browser>firefox</browser>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>edge</id>
+
+            <properties>
+                <browser>edge</browser>
+            </properties>
+        </profile>
+
+        <!-- ============================ -->
+        <!-- Test Suite Profiles          -->
+        <!-- ============================ -->
+
+        <profile>
+            <id>smoke</id>
+
+            <properties>
+                <cucumber.filter.tags>@Smoke and not @Experimental</cucumber.filter.tags>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>regression</id>
+
+            <properties>
+                <cucumber.filter.tags>@Regression and not @Experimental</cucumber.filter.tags>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>e2e</id>
+
+            <properties>
+                <cucumber.filter.tags>@E2E and not @Experimental</cucumber.filter.tags>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>all-tests</id>
+
+            <properties>
+                <cucumber.filter.tags>@Experimental or not @Experimental</cucumber.filter.tags>
+            </properties>
+        </profile>
+
+        <!-- ============================ -->
+        <!-- Browser Execution Profiles   -->
+        <!-- ============================ -->
+
+        <profile>
+            <id>headless</id>
+
+            <properties>
+                <headless>true</headless>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>headed</id>
+
+            <properties>
+                <headless>false</headless>
+            </properties>
+        </profile>
+
+        <!-- ============================ -->
+        <!-- Parallel Execution Profiles  -->
+        <!-- ============================ -->
+
+        <profile>
+            <id>sequential</id>
+
+            <properties>
+                <thread.count>1</thread.count>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>parallel</id>
+
+            <properties>
+                <thread.count>3</thread.count>
+            </properties>
+        </profile>
+
+    </profiles>
+
+</project>

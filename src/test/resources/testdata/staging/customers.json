@@ -1,0 +1,32 @@
+{
+  "validCustomer": {
+    "firstName": "Test",
+    "lastName": "Customer",
+    "postalCode": "500001"
+  },
+  "secondCustomer": {
+    "firstName": "John",
+    "lastName": "Smith",
+    "postalCode": "1234"
+  },
+  "missingFirstName": {
+    "firstName": "",
+    "lastName": "Customer",
+    "postalCode": "500001"
+  },
+  "missingLastName": {
+    "firstName": "Test",
+    "lastName": "",
+    "postalCode": "500001"
+  },
+  "missingPostalCode": {
+    "firstName": "Test",
+    "lastName": "Customer",
+    "postalCode": ""
+  },
+  "emptyCustomer": {
+    "firstName": "",
+    "lastName": "",
+    "postalCode": ""
+  }
+}

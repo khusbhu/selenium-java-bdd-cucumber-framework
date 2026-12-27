@@ -1,0 +1,49 @@
+
+# Maven build output
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# Compiled Java files
+*.class
+
+# Logs
+logs/
+*.log
+
+# Automation reports
+reports/
+test-output/
+screenshots/
+downloads/
+extent-reports/
+cucumber-reports/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Sensitive configuration
+.env
+.env.*
+secrets.properties
+credentials.properties
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.bak

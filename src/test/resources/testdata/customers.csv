@@ -1,0 +1,7 @@
+dataKey,firstName,lastName,postalCode
+validCustomer,Test,Customer,500001
+secondCustomer,John,Smith,1234
+missingFirstName,,Customer,500001
+missingLastName,Test,,500001
+missingPostalCode,Test,Customer,
+emptyCustomer,,,
